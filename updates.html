@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>التحديثات | د. محمود فتحي</title>
+<meta name="description" content="التحديثات | د. محمود فتحي">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#0878C9">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="app.css"></head>
+<body class="cr" data-p="updates"><main class="pg" id="m"><h1>التحديثات</h1><p class="muted">آخر الأخبار والكورسات الجديدة.</p><div id="o"><div class="skw" aria-busy="true"><div class="sk sk-h"></div><div class="sk sk-ln" style="width:50%"></div><div class="sk sk-row"></div><div class="sk sk-row"></div><div class="sk sk-row"></div><div class="sk sk-row"></div></div></div></main>
+<script src="config.js"></script><script src="lib.js"></script>
+<script>
+topbar();
+const need=()=>U()?false:(location.href='auth#login',true);
+
+const run=()=>Promise.all([cget('aa_edu_courses_v?order=id.desc&limit=5'),cget('aa_edu_updates?order=created_at.desc').catch(()=>[])]).then(([c,u])=>{
+$('#o').innerHTML=u.map(x=>`<div class="box"><b>${ic('mega',18)} ${esc(x.title)}</b><div>${esc(x.body||'')}</div><small class="muted">${new Date(x.created_at).toLocaleDateString('ar-EG')}</small></div>`).join('')+c.map(x=>`<a class="box row" href="course?id=${x.id}"><span>${ic('plus',16)} كورس جديد: <b>${esc(x.title)}</b> — ${esc(x.teacher_name)}</span><span class="muted">عرض</span></a>`).join('')||'<p class="empty">لا توجد تحديثات.</p>'});
+run();onLive(()=>run().catch(()=>{}),['aa_edu_updates','aa_edu_courses','aa_edu_teachers','aa_edu_subjects','aa_edu_lessons']);
+</script></body></html>

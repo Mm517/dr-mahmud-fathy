@@ -1,0 +1,9 @@
+User-agent: *
+Allow: /
+Disallow: /staff
+Disallow: /home
+Disallow: /profile
+Disallow: /support
+Disallow: /analytics
+
+Sitemap: https://YOUR-DOMAIN/sitemap.xml

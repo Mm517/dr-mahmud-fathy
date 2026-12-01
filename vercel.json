@@ -1,0 +1,29 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    {
+      "source": "/login",
+      "destination": "/auth"
+    },
+    {
+      "source": "/register",
+      "destination": "/auth"
+    },
+    {
+      "source": "/admin",
+      "destination": "/staff"
+    },
+    {
+      "source": "/stuff",
+      "destination": "/staff"
+    },
+    {
+      "source": "/admin/:p",
+      "destination": "/staff/:p"
+    },
+    {
+      "source": "/courses/:slug",
+      "destination": "/course"
+    }
+  ]
+}

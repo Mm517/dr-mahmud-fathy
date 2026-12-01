@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>المدرسون | د. محمود فتحي</title>
+<meta name="description" content="تعرف على مدرسي د. محمود فتحي في كل المواد وشاهد كورساتهم وتقييمات الطلاب.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#0878C9">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://YOUR-DOMAIN/teachers">
+
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"><link rel="stylesheet" href="app.css">
+<style>.av{width:72px;height:72px;border-radius:50%;background:linear-gradient(135deg,var(--bl),var(--bd));color:#fff;display:grid;place-items:center;font-size:30px;font-weight:700;margin:0 auto 10px}.tc{text-align:center;padding:20px 14px}.tc h3{font-size:18px}.tc p{color:var(--mu);font-size:14px;margin:4px 0}.th{display:flex;gap:16px;align-items:center;margin:16px 0}.th .av{margin:0;flex:none}.th>div{min-width:0;flex:1}.th p{overflow-wrap:anywhere;word-break:break-word;white-space:pre-line;line-height:1.9}.tc p{overflow-wrap:anywhere}.tc p:nth-of-type(1){display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}@media(max-width:600px){.th{align-items:flex-start}}</style></head>
+<body class="cr" data-p="courses"><main class="pg" id="m"><div class="skw" aria-busy="true"><div class="sk sk-h"></div><div class="sk sk-ln" style="width:50%"></div><div class="sk sk-row"></div><div class="sk sk-row"></div><div class="sk sk-row"></div><div class="sk sk-row"></div></div></main>
+<script src="config.js"></script><script src="lib.js"></script>
+<script>
+topbar();
+const tkey=new URLSearchParams(location.search).get('t')||new URLSearchParams(location.search).get('id')||'';
+const stat=cs=>{const n=cs.reduce((a,c)=>a+ +c.reviews_count,0),s=cs.reduce((a,c)=>a+c.rating*c.reviews_count,0);return n?`<div class="rt">${stars(s/n)} ${(s/n).toFixed(1)} <span>(${n} تقييم)</span></div>`:'<div class="rt"><span>لا توجد تقييمات بعد</span></div>'};
+const av=(n,im)=>im?`<div class="av" style="background:#fff url('${esc(im)}') center/cover"></div>`:`<div class="av">${esc(n.replace(/^أ\.\s*/,'').charAt(0))}</div>`;
+const card=c=>`<a class="cc" href="course?id=${c.id}"><div class="cv2" style="${c.image?`background-image:url('${esc(c.image)}')`:'background:linear-gradient(135deg,#0878C9,#075B98)'}"></div><div class="cb"><h3>${esc(c.title)}</h3><p>${esc(c.lesson_title)}</p><div class="rt">${c.reviews_count?stars(c.rating)+` ${c.rating} <span>(${c.reviews_count})</span>`:''}</div></div></a>`;
+const run=q=>Promise.all([cget('aa_edu_teachers?order=id'),cget('aa_edu_courses_v?select=*&order=id',null,1),cget('aa_edu_subjects?select=id,name,color,icon&order=sort')]).then(([ts,cs,ss])=>{
+ const t=ts.find(x=>x.slug==tkey||String(x.id)==tkey);
+ if(!t){
+  const tc=(x,m)=>`<a class="cc tc" href="teachers?t=${esc(x.slug||x.id)}">${av(x.name,x.image)}<h3>${esc(x.name)}</h3><p>${esc(x.bio||'')}</p><p>${m.length} كورس</p>${stat(m)}</a>`,
+   sec=ss.map(s=>({s,g:ts.map(x=>[x,cs.filter(c=>c.teacher_id==x.id&&c.subject_id==s.id)]).filter(([,m])=>m.length)})).filter(o=>o.g.length),
+   used=new Set(sec.flatMap(o=>o.g.map(([x])=>x.id))),rest=ts.filter(x=>!used.has(x.id));
+  $('#m').innerHTML=`<h1>المدرسون</h1><p class="muted">اختر المادة ثم مدرسك وشاهد كل كورساته.</p>`+
+   (sec.length?`<div class="chips">${sec.map(o=>`<a href="#s${o.s.id}"><span class="si" style="background:${esc(o.s.color||'#0878C9')}">${ico(o.s.icon,13)}</span>${esc(o.s.name)}</a>`).join('')}</div>`:'')+
+   sec.map(o=>`<section class="ts-sec" id="s${o.s.id}"><h2 class="lsn"><span class="si" style="background:${esc(o.s.color||'#0878C9')}">${ico(o.s.icon,18)}</span>${esc(o.s.name)} <small>${o.g.length} مدرس</small></h2><div class="grid">${o.g.map(([x,m])=>tc(x,m)).join('')}</div></section>`).join('')+
+   (rest.length?`<section class="ts-sec"><h2 class="lsn">مدرسون بلا كورسات حاليًا <small>${rest.length}</small></h2><div class="grid">${rest.map(x=>tc(x,[])).join('')}</div></section>`:'')||'<p class="empty">لا يوجد مدرسون بعد.</p>';return}
+ if(t.slug&&tkey!=t.slug)history.replaceState(null,'','teachers?t='+encodeURIComponent(t.slug));const mc=cs.filter(c=>c.teacher_id==t.id);document.title=t.name+' | د. محمود فتحي';
+ $('#m').innerHTML=`<a href="teachers" class="muted">${ic('right',16)} كل المدرسين</a><div class="th">${av(t.name,t.image)}<div><h1>${esc(t.name)}</h1><p class="muted">${esc(t.bio||'')}</p>${stat(mc)}</div></div>`+
+  (ss.map(s=>{const l=mc.filter(c=>c.subject_id==s.id);return l.length?`<h2 class="lsn">${esc(s.name)} <small>${l.length} كورس</small></h2><div class="grid">${l.map(card).join('')}</div>`:''}).join('')||'<p class="empty">لا توجد كورسات لهذا المدرس بعد.</p>')
+}).catch(()=>{if(!q)$('#m').innerHTML='<p class="empty">تعذر التحميل، حدّث الصفحة.</p>'});
+run();onLive(()=>run(1),['aa_edu_courses','aa_edu_teachers','aa_edu_subjects','aa_edu_lessons']);
+</script></body></html>
